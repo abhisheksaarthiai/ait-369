@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ait-369.vercel.app/sitemap.xml
+
