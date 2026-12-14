@@ -63,9 +63,9 @@ const PageHero = ({ breadcrumb, eyebrow, title, titleHighlight, desc, actions })
     <div className="wrap relative">
       {breadcrumb && <div className="breadcrumb mb-3">{breadcrumb}</div>}
       <div className="eyebrow eyebrow-blue mb-3">{eyebrow}</div>
-      <Animate dir="up"><h1 className="h1 mb-4">{title} <span className="text-sky-500">{titleHighlight}</span></h1></Animate>
-      <Animate dir="up" delay={80}><p className="lead mb-5">{desc}</p></Animate>
-      {actions && <Animate dir="up" delay={160}><div className="page-hero-actions flex flex-col sm:flex-row gap-3 sm:flex-wrap">{actions}</div></Animate>}
+      <h1 className="h1 mb-4">{title} <span className="text-sky-500">{titleHighlight}</span></h1>
+      {desc && <p className="lead mb-5">{desc}</p>}
+      {actions && <div className="page-hero-actions flex flex-col sm:flex-row gap-3 sm:flex-wrap">{actions}</div>}
     </div>
   </section>
 );
@@ -101,18 +101,113 @@ function LegalModal({ topic, onClose }) {
   );
 }
 
-// ─── Mini Footer ──────────────────────────────────────────────────────────────
-const MiniFooter = () => {
+// ─── Shared Footer ────────────────────────────────────────────────────────────
+const Footer = ({ navigate, setSolTab }) => {
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterDone, setNewsletterDone] = useState(false);
   const [legalTopic, setLegalTopic] = useState(null);
+
   return (
     <>
-      <footer className="bg-navy border-t border-white/10">
-        <div className="wrap py-6 flex justify-center sm:justify-between items-center flex-wrap gap-3 text-center sm:text-left">
-          <p className="text-slate-400 text-xs">© 2026 AIT369 Private Limited. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            {['Privacy Policy', 'Terms & Conditions', 'Data Protection'].map(l => (
-              <button type="button" key={l} onClick={() => setLegalTopic(l)} className="text-slate-400 text-xs hover:text-sky-400 cursor-pointer transition-colors">{l}</button>
-            ))}
+      <footer className="relative bg-navy text-slate-300 overflow-hidden">
+        <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-600" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(41,171,226,.09) 0%, transparent 70%)' }} />
+
+        <div className="wrap relative pt-14 sm:pt-16 pb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
+            {/* Brand & Social */}
+            <div className="sm:col-span-2 lg:col-span-3 lg:pr-2">
+              <a href="/" className="flex items-center gap-2.5 font-manrope font-black text-xl text-white mb-3.5 cursor-pointer w-fit" onClick={e => { e.preventDefault(); navigate('home'); }}>
+                <Logo size={32} />
+                <span>AIT369</span>
+                <span className="text-[.62rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/20">InsurTech</span>
+              </a>
+              <p className="text-sm text-slate-400 leading-relaxed mb-3.5 max-w-sm">
+                AIT369 Private Limited builds modern digital infrastructure for insurance distribution businesses across India.
+              </p>
+              <p className="text-xs font-bold tracking-wide text-sky-400 mb-5">Powering Insurance. Simplifying Operations.</p>
+
+              {/* Social Links */}
+              <div className="flex items-center gap-2.5">
+                <a href="https://www.linkedin.com/company/ait369" target="_blank" rel="noopener noreferrer" aria-label="AIT369 on LinkedIn" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <button type="button" onClick={() => navigate('resources')} aria-label="AIT369 Resources" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </button>
+                <button type="button" onClick={() => navigate('demo')} aria-label="Watch AIT369 Demo" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Link Columns */}
+            <div className="lg:col-span-2">
+              <h2 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Platform</h2>
+              <div className="flex flex-col gap-2.5">
+                {[['Platform Overview','platform'],['Products & Modules','products'],['Integrations','integrations'],['Architecture','platform'],['Enterprise Capabilities','platform']].map(([label, page]) => (
+                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => navigate(page)}>{label}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h2 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Solutions</h2>
+              <div className="flex flex-col gap-2.5">
+                {[['Insurance Brokers',0],['Corporate Agents',1],['POSP Networks',2],['Insurance Enterprises',3]].map(([label, tab]) => (
+                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => { setSolTab(tab); navigate('solutions'); }}>{label}</button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h2 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Company</h2>
+              <div className="flex flex-col gap-2.5">
+                {[['About Us','about'],['Our Vision','about'],['Resources & Insights','resources'],['Contact Us','contact'],['Book a Demo','demo']].map(([label, page]) => (
+                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => navigate(page)}>{label}</button>
+                ))}
+              </div>
+            </div>
+
+            {/* Newsletter & Connect */}
+            <div className="sm:col-span-2 lg:col-span-3">
+              <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-4 mb-4">
+                <h2 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">Stay Updated</h2>
+                <p className="text-xs text-slate-400 mb-3">Get insurance tech insights in your inbox.</p>
+                {newsletterDone ? (
+                  <p className="text-xs text-sky-400 font-semibold py-2 inline-flex items-center gap-1.5"><Icon name="check" size={14} /> Subscribed! Thank you.</p>
+                ) : (
+                  <form className="flex gap-2" onSubmit={e => { e.preventDefault(); if (newsletterEmail.trim()) setNewsletterDone(true); }}>
+                    <input
+                      type="email"
+                      required
+                      aria-label="Email address for newsletter"
+                      value={newsletterEmail}
+                      onChange={e => setNewsletterEmail(e.target.value)}
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-white/15 bg-navy2 text-white text-base sm:text-sm placeholder-slate-400 outline-none focus:border-sky-400 transition-colors"
+                      placeholder="name@company.com"
+                    />
+                    <button type="submit" className="px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-xl text-white text-xs sm:text-sm font-bold transition-colors flex-shrink-0">Go</button>
+                  </form>
+                )}
+              </div>
+              <div className="flex flex-col gap-1.5 text-sm text-slate-400 px-1">
+                <a href="mailto:business@ait369.com" className="hover:text-sky-400 transition-colors break-all">business@ait369.com</a>
+                <span>+91 98XX XXXX XX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Legal Bar */}
+        <div className="wrap relative">
+          <div className="border-t border-white/[0.08] py-5 flex justify-center sm:justify-between items-center flex-wrap gap-3 text-center sm:text-left">
+            <p className="text-xs text-slate-400">© 2026 AIT369 Private Limited. All rights reserved.</p>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+              {['Privacy Policy','Terms & Conditions','Data Protection','Cookie Policy'].map(l => (
+                <button type="button" key={l} onClick={() => setLegalTopic(l)} className="text-xs text-slate-400 cursor-pointer hover:text-sky-400 transition-colors">{l}</button>
+              ))}
+            </div>
           </div>
         </div>
       </footer>
@@ -145,11 +240,27 @@ const NAV_ITEMS = [
 function Nav({ currentPage, navigate, setSolTab }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobOpen, setMobOpen] = useState(false);
+  const [openDrop, setOpenDrop] = useState(null);
+  const closeTimer = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', fn);
     return () => window.removeEventListener('scroll', fn);
+  }, []);
+
+  useEffect(() => {
+    const onKey = e => { if (e.key === 'Escape') setOpenDrop(null); };
+    const onOutside = e => {
+      if (navRef.current && !navRef.current.contains(e.target)) setOpenDrop(null);
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onOutside);
+    };
   }, []);
 
   // Lock body scroll while the mobile tray is open; close it on desktop widths
@@ -164,15 +275,26 @@ function Nav({ currentPage, navigate, setSolTab }) {
     };
   }, [mobOpen]);
 
+  const handleEnter = (label) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenDrop(label);
+  };
+
+  const handleLeave = () => {
+    closeTimer.current = setTimeout(() => setOpenDrop(null), 160);
+  };
+
   const goto = (page, tab) => {
     if (tab !== undefined) setSolTab(tab);
     navigate(page);
     setMobOpen(false);
+    setOpenDrop(null);
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
   };
 
   return (
     <>
-      <nav aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 h-nav bg-white/95 backdrop-blur-xl border-b transition-all duration-300 ${scrolled ? 'border-border shadow-sm' : 'border-border/50'}`}>
+      <nav ref={navRef} aria-label="Main navigation" className={`fixed top-0 left-0 right-0 z-50 h-nav bg-white/95 backdrop-blur-xl border-b transition-all duration-300 ${scrolled ? 'border-border shadow-sm' : 'border-border/50'}`}>
         <div className="nav-inner">
           <div className="lg:flex-1 flex items-center">
             <a href="/" className="nav-brand" onClick={e => { e.preventDefault(); goto('home'); }}>
@@ -185,18 +307,30 @@ function Nav({ currentPage, navigate, setSolTab }) {
               const isParentActive = item.children
                 ? item.children.some(c => c.page === currentPage)
                 : currentPage === item.page;
+              const isOpen = openDrop === item.label;
               return (
-                <div key={item.label} className="nav-item group">
+                <div
+                  key={item.label}
+                  className={`nav-item ${isOpen ? 'open' : ''}`}
+                  onMouseEnter={() => item.children && handleEnter(item.label)}
+                  onMouseLeave={() => item.children && handleLeave()}
+                >
                   {item.children ? (
                     <>
-                      <button type="button" aria-haspopup="true" className={`nav-link ${isParentActive ? 'nav-link-active' : ''}`}>
-                        {item.label} <span className="text-[.62rem] opacity-65 group-hover:rotate-180 group-focus-within:rotate-180 transition-transform duration-200 inline-block">▾</span>
+                      <button
+                        type="button"
+                        aria-haspopup="true"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenDrop(o => o === item.label ? null : item.label)}
+                        className={`nav-link ${isParentActive ? 'nav-link-active' : ''}`}
+                      >
+                        {item.label} <span className={`text-[.62rem] opacity-65 transition-transform duration-200 inline-block ${isOpen ? 'rotate-180' : ''}`}>▾</span>
                       </button>
                       <div className="nav-drop">
                         {item.children.map(c => (
                           <button type="button" key={c.label} className="nd-item w-full text-left" onClick={() => goto(c.page, c.tab)}>
                             <div className="nd-ic text-sky-600"><Icon name={c.icon} size={17} /></div>
-                            <div><h5 className="nd-h5">{c.label}</h5><p className="nd-p">{c.desc}</p></div>
+                            <div><span className="nd-h5 block">{c.label}</span><p className="nd-p">{c.desc}</p></div>
                           </button>
                         ))}
                       </div>
@@ -287,18 +421,18 @@ const SOL_DATA = [
 ];
 
 const MODULES = [
-  { n: '01', icon: 'building', title: 'Insurance Backoffice ERP', desc: 'Centralised operational platform managing insurance distribution activities, teams, workflows and administrative processes.' },
-  { n: '02', icon: 'users', title: 'CRM & Lead Management', desc: 'End-to-end lead management from creation and assignment to pipeline tracking, conversion and team-level visibility.' },
-  { n: '03', icon: 'fileText', title: 'Policy Lifecycle Management', desc: 'Policy registration, premium tracking, endorsements, installments and full lifecycle coverage across all lines.' },
-  { n: '04', icon: 'refresh', title: 'Renewal Management', desc: 'Automated renewal identification, expiry tracking, reminder workflows, follow-ups and renewal conversion analytics.' },
-  { n: '05', icon: 'heartPulse', title: 'Claims Management', desc: 'Claim registration, document management, TPA coordination, insurer communication and settlement tracking.' },
-  { n: '06', icon: 'wallet', title: 'Accounts & Commission', desc: 'Commission structures, pay-in/pay-out management, brokerage calculations, GST, TDS and financial records.' },
-  { n: '07', icon: 'scale', title: 'Brokerage Reconciliation', desc: 'Insurer statement uploads, policy-level brokerage matching, missing commission identification and discrepancy tracking.' },
-  { n: '08', icon: 'userCheck', title: 'POSP Management', desc: 'POSP registration, KYC workflows, hierarchy tracking, training, certification, earnings dashboards and commission visibility.' },
-  { n: '09', icon: 'user', title: 'Customer Management', desc: 'Customer profiles, policy portfolios, communication history, claims history and customer servicing tools.' },
-  { n: '10', icon: 'barChart', title: 'Reports & Analytics', desc: 'Business performance, premium reports, renewal analytics, claims reports, commission reports and POSP analytics.' },
-  { n: '11', icon: 'cpu', title: 'AI & Automation', desc: 'Intelligent document extraction, automated data processing, workflow automation and renewal intelligence.', badge: { label: 'Roadmap', color: 'blue' } },
-  { n: '12', icon: 'plug', title: 'Insurer Integration Hub', desc: 'API-first connectivity layer enabling direct integration with insurers, TPAs, payment gateways and third-party tools.', badge: { label: 'API-Ready', color: 'green' } },
+  { n: '01', icon: 'building', title: 'Insurance Backoffice ERP', desc: 'Centralised operational platform managing insurance distribution activities, teams, workflows and administrative processes.', features: ['Centralised branch & team operations', 'Role-based access & approval workflows', 'Audit logs & activity tracking', 'Configurable business rules'] },
+  { n: '02', icon: 'users', title: 'CRM & Lead Management', desc: 'End-to-end lead management from creation and assignment to pipeline tracking, conversion and team-level visibility.', features: ['Multi-source lead capture & auto-assignment', 'Visual sales pipeline & stage tracking', 'Automated follow-up reminders', 'Team conversion analytics'] },
+  { n: '03', icon: 'fileText', title: 'Policy Lifecycle Management', desc: 'Policy registration, premium tracking, endorsements, installments and full lifecycle coverage across all lines.', features: ['All insurance lines & multi-insurer support', 'Endorsement & installment schedules', 'Centralised policy document vault', 'RFQ & quotation history'] },
+  { n: '04', icon: 'refresh', title: 'Renewal Management', desc: 'Automated renewal identification, expiry tracking, reminder workflows, follow-ups and renewal conversion analytics.', features: ['Automated upcoming expiry alerts', 'Multi-channel renewal reminders', 'Follow-up assignment & tracking', 'Renewal conversion rate reports'] },
+  { n: '05', icon: 'heartPulse', title: 'Claims Management', desc: 'Claim registration, document management, TPA coordination, insurer communication and settlement tracking.', features: ['End-to-end claim registration & docs', 'TPA & insurer coordination logs', 'Stage-wise status & SLA tracking', 'Escalation & settlement history'] },
+  { n: '06', icon: 'wallet', title: 'Accounts & Commission', desc: 'Commission structures, pay-in/pay-out management, brokerage calculations, GST, TDS and financial records.', features: ['Flexible pay-in / pay-out slabs', 'Automated brokerage calculations', 'GST, TDS & ledger management', 'Agent & branch payout statements'] },
+  { n: '07', icon: 'scale', title: 'Brokerage Reconciliation', desc: 'Insurer statement uploads, policy-level brokerage matching, missing commission identification and discrepancy tracking.', features: ['Bulk insurer statement upload', 'Policy-level commission matching', 'Underpayment & missing payout flags', 'Insurer-wise reconciliation reports'] },
+  { n: '08', icon: 'userCheck', title: 'POSP Management', desc: 'POSP registration, KYC workflows, hierarchy tracking, training, certification, earnings dashboards and commission visibility.', features: ['Digital onboarding & KYC verification', 'Multi-tier agent hierarchy management', 'Training & certification tracking', 'Live agent earnings dashboard'] },
+  { n: '09', icon: 'user', title: 'Customer Management', desc: 'Customer profiles, policy portfolios, communication history, claims history and customer servicing tools.', features: ['360-degree customer portfolio view', 'Policy, claims & endorsement history', 'Communication & service logs', 'Family & corporate group mapping'] },
+  { n: '10', icon: 'barChart', title: 'Reports & Analytics', desc: 'Business performance, premium reports, renewal analytics, claims reports, commission reports and POSP analytics.', features: ['Executive & branch performance dashboards', 'Premium, renewal & claims analytics', 'Commission & payout insights', 'Customisable exportable reports'] },
+  { n: '11', icon: 'cpu', title: 'AI & Automation', desc: 'Intelligent document extraction, automated data processing, workflow automation and renewal intelligence.', badge: { label: 'Roadmap', color: 'blue' }, features: ['Automated policy PDF data extraction', 'Smart renewal propensity alerts', 'Anomaly detection in commissions', 'Automated routine notifications'] },
+  { n: '12', icon: 'plug', title: 'Insurer Integration Hub', desc: 'API-first connectivity layer enabling direct integration with insurers, TPAs, payment gateways and third-party tools.', badge: { label: 'API-Ready', color: 'green' }, features: ['Insurer & TPA API connectors', 'Payment gateway & KYC integrations', 'Email, SMS & WhatsApp triggers', 'Webhook & accounting sync support'] },
 ];
 
 const FAQ_DATA = [
@@ -329,16 +463,15 @@ function FAQItem({ q, a }) {
 
 function HomePage({ navigate, setSolTab }) {
   const [wfIdx, setWfIdx] = useState(0);
+  const [wfPaused, setWfPaused] = useState(false);
   const [solTab, setLocalSolTab] = useState(0);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterDone, setNewsletterDone] = useState(false);
-  const [legalTopic, setLegalTopic] = useState(null);
   const wfScrollRef = useRef(null);
 
   useEffect(() => {
+    if (wfPaused) return;
     const t = setInterval(() => setWfIdx(i => (i + 1) % WF_DATA.length), 3500);
     return () => clearInterval(t);
-  }, []);
+  }, [wfPaused]);
 
   // Keep the active step visible when the stepper overflows (mobile/tablet)
   useEffect(() => {
@@ -565,13 +698,13 @@ function HomePage({ navigate, setSolTab }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-12">
             {MODULES.slice(0, 6).map((m, i) => (
               <Animate key={m.n} dir="up" delay={i * 50}>
-                <div className="mod-card group h-full" onClick={() => navigate('products')}>
+                <button type="button" className="mod-card group h-full w-full text-left" onClick={() => navigate('products')}>
                   <div className="mod-num">MODULE {m.n}</div>
                   <div className="card-icon-sm text-sky-600 mb-3"><Icon name={m.icon} size={19} /></div>
                   <h3 className="h4 mb-1.5">{m.title}</h3>
                   <p className="text-sm text-text2 leading-relaxed">{m.desc}</p>
                   <span className="mod-arrow">Explore Module →</span>
-                </div>
+                </button>
               </Animate>
             ))}
           </div>
@@ -595,7 +728,7 @@ function HomePage({ navigate, setSolTab }) {
                 <div className="absolute top-[21px] left-0 right-0 h-0.5 bg-gradient-to-r from-sky-400 to-sky-200 z-0" />
                 <div className="flex relative z-10">
                   {WF_DATA.map((step, i) => (
-                    <button key={i} className={`flex-1 min-w-[72px] sm:min-w-[90px] text-center px-1 cursor-pointer pb-0 border-none bg-transparent ${wfIdx === i ? 'active-wf-step' : ''}`} onClick={() => setWfIdx(i)}>
+                    <button type="button" key={i} className={`flex-1 min-w-[72px] sm:min-w-[90px] text-center px-1 cursor-pointer pb-0 border-none bg-transparent ${wfIdx === i ? 'active-wf-step' : ''}`} onClick={() => { setWfIdx(i); setWfPaused(true); }}>
                       <div className={`w-10 h-10 rounded-full border-2 inline-flex items-center justify-center text-xs font-bold mb-2 mx-auto transition-all duration-300 ${wfIdx === i ? 'bg-sky-500 border-sky-500 text-white shadow-[0_0_0_5px_#e0f4fc]' : 'bg-white border-slate-300 text-slate-400'}`}>{String(i + 1).padStart(2, '0')}</div>
                       <div className={`text-[.68rem] font-semibold leading-tight px-0.5 transition-colors ${wfIdx === i ? 'text-sky-500' : 'text-slate-400'}`}>{step.t}</div>
                     </button>
@@ -719,111 +852,6 @@ function HomePage({ navigate, setSolTab }) {
           </div>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="relative bg-navy text-slate-300 overflow-hidden">
-        <div className="h-[3px] w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-600" />
-        <div className="absolute -top-32 -right-32 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(41,171,226,.09) 0%, transparent 70%)' }} />
-
-        <div className="wrap relative pt-14 sm:pt-16 pb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
-            {/* Brand & Social */}
-            <div className="sm:col-span-2 lg:col-span-3 lg:pr-2">
-              <div className="flex items-center gap-2.5 font-manrope font-black text-xl text-white mb-3.5 cursor-pointer w-fit" onClick={() => navigate('home')}>
-                <Logo size={32} />
-                <span>AIT369</span>
-                <span className="text-[.62rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/20">InsurTech</span>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed mb-3.5 max-w-sm">
-                AIT369 Private Limited builds modern digital infrastructure for insurance distribution businesses across India.
-              </p>
-              <p className="text-xs font-bold tracking-wide text-sky-400 mb-5">Powering Insurance. Simplifying Operations.</p>
-
-              {/* Social Links */}
-              <div className="flex items-center gap-2.5">
-                <a href="https://www.linkedin.com/company/ait369" target="_blank" rel="noopener noreferrer" aria-label="AIT369 on LinkedIn" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                </a>
-                <button type="button" onClick={() => navigate('resources')} aria-label="AIT369 Resources" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                </button>
-                <button type="button" onClick={() => navigate('demo')} aria-label="Watch AIT369 Demo" className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-sky-500/20 hover:border-sky-400/50 transition-all">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Link Columns */}
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Platform</h4>
-              <div className="flex flex-col gap-2.5">
-                {[['Platform Overview','platform'],['Products & Modules','products'],['Integrations','integrations'],['Architecture','platform'],['Enterprise Capabilities','platform']].map(([label, page]) => (
-                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => navigate(page)}>{label}</button>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Solutions</h4>
-              <div className="flex flex-col gap-2.5">
-                {[['Insurance Brokers',0],['Corporate Agents',1],['POSP Networks',2],['Insurance Enterprises',3]].map(([label, tab]) => (
-                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => { setSolTab(tab); navigate('solutions'); }}>{label}</button>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-4">Company</h4>
-              <div className="flex flex-col gap-2.5">
-                {[['About Us','about'],['Our Vision','about'],['Resources & Insights','resources'],['Contact Us','contact'],['Book a Demo','demo']].map(([label, page]) => (
-                  <button type="button" key={label} className="text-left text-sm text-slate-400 hover:text-sky-400 hover:translate-x-0.5 transition-all" onClick={() => navigate(page)}>{label}</button>
-                ))}
-              </div>
-            </div>
-
-            {/* Newsletter & Connect */}
-            <div className="sm:col-span-2 lg:col-span-3">
-              <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-4 mb-4">
-                <h4 className="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1.5">Stay Updated</h4>
-                <p className="text-xs text-slate-400 mb-3">Get insurance tech insights in your inbox.</p>
-                {newsletterDone ? (
-                  <p className="text-xs text-sky-400 font-semibold py-2 inline-flex items-center gap-1.5"><Icon name="check" size={14} /> Subscribed! Thank you.</p>
-                ) : (
-                  <form className="flex gap-2" onSubmit={e => { e.preventDefault(); if (newsletterEmail.trim()) setNewsletterDone(true); }}>
-                    <input
-                      type="email"
-                      required
-                      aria-label="Email address for newsletter"
-                      value={newsletterEmail}
-                      onChange={e => setNewsletterEmail(e.target.value)}
-                      className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-white/15 bg-navy2 text-white text-base sm:text-sm placeholder-slate-400 outline-none focus:border-sky-400 transition-colors"
-                      placeholder="name@company.com"
-                    />
-                    <button type="submit" className="px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-xl text-white text-xs sm:text-sm font-bold transition-colors flex-shrink-0">Go</button>
-                  </form>
-                )}
-              </div>
-              <div className="flex flex-col gap-1.5 text-sm text-slate-400 px-1">
-                <a href="mailto:business@ait369.com" className="hover:text-sky-400 transition-colors break-all">business@ait369.com</a>
-                <span>+91 98XX XXXX XX</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Legal Bar */}
-        <div className="wrap relative">
-          <div className="border-t border-white/[0.08] py-5 flex justify-center sm:justify-between items-center flex-wrap gap-3 text-center sm:text-left">
-            <p className="text-xs text-slate-400">© 2026 AIT369 Private Limited. All rights reserved.</p>
-            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              {['Privacy Policy','Terms & Conditions','Data Protection','Cookie Policy'].map(l => (
-                <button type="button" key={l} onClick={() => setLegalTopic(l)} className="text-xs text-slate-400 cursor-pointer hover:text-sky-400 transition-colors">{l}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </footer>
-      <LegalModal topic={legalTopic} onClose={() => setLegalTopic(null)} />
     </div>
   );
 }
@@ -838,7 +866,7 @@ function PlatformPage({ navigate }) {
   ];
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Platform Overview</>} eyebrow="Platform Overview" title="One Integrated Platform to" titleHighlight="Run Your Insurance Business." desc="AIT369 brings together insurance operations, customer management, policy servicing, financial reconciliation and distribution workflows into one connected technology ecosystem." actions={<><button className="btn btn-p" onClick={() => navigate('demo')}>Book a Platform Walkthrough</button><button className="btn btn-s" onClick={() => navigate('products')}>Explore Modules</button></>} />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Platform Overview</>} eyebrow="Platform Overview" title="One Integrated Platform to" titleHighlight="Run Your Insurance Business." desc="AIT369 brings together insurance operations, customer management, policy servicing, financial reconciliation and distribution workflows into one connected technology ecosystem." actions={<><button className="btn btn-p" onClick={() => navigate('demo')}>Book a Platform Walkthrough</button><button className="btn btn-s" onClick={() => navigate('products')}>Explore Modules</button></>} />
       <section className="sec">
         <div className="wrap">
           <Animate dir="up" className="text-center"><div className="eyebrow eyebrow-blue mx-auto">Platform Architecture</div><h2 className="h2 mt-2">Four Layers of <span className="text-sky-500">Integrated Intelligence.</span></h2><p className="lead mx-auto mt-3">AIT369's layered architecture ensures every part of your insurance operation is connected, from customer-facing activities to backend financial management.</p></Animate>
@@ -878,7 +906,6 @@ function PlatformPage({ navigate }) {
         </div>
       </section>
       <section className="sec-sm"><div className="wrap"><CTABox title="See the Platform" titleHighlight="in Action." desc="Request a personalised walkthrough and see how AIT369 can transform your insurance operations." btn1="Book a Platform Walkthrough" onBtn1={() => navigate('demo')} /></div></section>
-      <MiniFooter />
     </div>
   );
 }
@@ -888,7 +915,7 @@ function SolutionsPage({ navigate, activeTab, setActiveTab }) {
   const sol = SOL_DATA[activeTab];
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Solutions</>} eyebrow="Solutions" title="Technology That Understands" titleHighlight="Every Layer of Insurance Distribution." desc="Different insurance businesses operate differently. AIT369 provides configurable technology designed around your specific workflows and operational requirements." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Solutions</>} eyebrow="Solutions" title="Technology That Understands" titleHighlight="Every Layer of Insurance Distribution." desc="Different insurance businesses operate differently. AIT369 provides configurable technology designed around your specific workflows and operational requirements." />
       <section className="sec">
         <div className="wrap">
           <div role="tablist" aria-label="Business Segments" className="flex gap-1.5 flex-wrap mb-7">
@@ -901,35 +928,79 @@ function SolutionsPage({ navigate, activeTab, setActiveTab }) {
         </div>
       </section>
       <section className="sec-sm"><div className="wrap"><CTABox title="Tell Us About Your" titleHighlight="Insurance Business." desc="Share your specific requirements and our team will show you exactly how AIT369 can support your operations." btn1="Book a Demo" btn2="Contact Us" onBtn1={() => navigate('demo')} onBtn2={() => navigate('contact')} /></div></section>
-      <MiniFooter />
     </div>
   );
 }
 
 // ─── PRODUCTS PAGE ────────────────────────────────────────────────────────────
 function ProductsPage({ navigate }) {
+  const [activeModule, setActiveModule] = useState(null);
+
+  useEffect(() => {
+    if (!activeModule) return;
+    const onKey = e => { if (e.key === 'Escape') setActiveModule(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeModule]);
+
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Products &amp; Modules</>} eyebrow="Products & Modules" title="Every Module Your" titleHighlight="Insurance Business Needs." desc="12 integrated modules, each designed around specific insurance operational workflows. Start with what you need and add modules as you grow." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Products &amp; Modules</>} eyebrow="Products & Modules" title="Every Module Your" titleHighlight="Insurance Business Needs." desc="12 integrated modules, each designed around specific insurance operational workflows. Start with what you need and add modules as you grow." />
       <section className="sec">
         <div className="wrap">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {MODULES.map((m, i) => (
               <Animate key={m.n} dir="up" delay={i * 40}>
-                <div className="bg-white border border-border rounded-2xl p-5 hover:shadow-lg hover:-translate-y-0.5 hover:border-sky-300 transition-all h-full">
-                  <div className="text-xs font-bold text-sky-500 tracking-widest uppercase mb-2">MODULE {m.n}</div>
+                <button type="button" onClick={() => setActiveModule(m)} className="mod-card group h-full w-full text-left flex flex-col">
+                  <div className="mod-num">MODULE {m.n}</div>
                   <div className="card-icon-sm text-sky-600 mb-3"><Icon name={m.icon} size={19} /></div>
                   <h3 className="h4 mb-1.5">{m.title}</h3>
-                  <p className="text-sm text-text2 leading-relaxed mb-3">{m.desc}</p>
-                  {m.badge && <span className={`badge ${m.badge.color === 'blue' ? 'badge-blue' : 'badge-green'}`}>{m.badge.label}</span>}
-                </div>
+                  <p className="text-sm text-text2 leading-relaxed mb-3 flex-1">{m.desc}</p>
+                  <div className="flex items-center justify-between gap-2 w-full mt-auto pt-1">
+                    {m.badge ? <span className={`badge ${m.badge.color === 'blue' ? 'badge-blue' : 'badge-green'}`}>{m.badge.label}</span> : <span />}
+                    <span className="text-xs font-semibold text-sky-600 group-hover:translate-x-0.5 transition-transform">View Details →</span>
+                  </div>
+                </button>
               </Animate>
             ))}
           </div>
         </div>
       </section>
+      {activeModule && (
+        <div className="fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setActiveModule(null)} role="dialog" aria-modal="true" aria-label={activeModule.title}>
+          <div className="bg-white border border-border rounded-2xl max-w-lg w-full p-6 shadow-2xl animate-panel-in max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-3 mb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="card-icon-sm text-sky-600"><Icon name={activeModule.icon} size={19} /></div>
+                <div>
+                  <div className="text-[.68rem] font-bold text-sky-600 tracking-widest uppercase">MODULE {activeModule.n}</div>
+                  <h3 className="font-manrope font-bold text-lg text-navy leading-tight">{activeModule.title}</h3>
+                </div>
+              </div>
+              <button type="button" onClick={() => setActiveModule(null)} aria-label="Close module details" className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center flex-shrink-0"><Icon name="x" size={16} /></button>
+            </div>
+            <p className="text-sm text-text2 leading-relaxed mb-4">{activeModule.desc}</p>
+            {activeModule.features && (
+              <div className="mb-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-text3 mb-2.5">Key Capabilities</p>
+                <div className="flex flex-col gap-2">
+                  {activeModule.features.map(f => (
+                    <div key={f} className="flex items-center gap-2.5 text-sm text-navy bg-slate-50 border border-border rounded-xl px-3.5 py-2.5">
+                      <Icon name="check" size={15} className="text-green-600" />
+                      <span>{f}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onClick={() => { setActiveModule(null); navigate('demo'); }} className="btn btn-p btn-sm flex-1 justify-center">Book a Demo for this Module</button>
+              <button type="button" onClick={() => setActiveModule(null)} className="btn btn-s btn-sm">Close</button>
+            </div>
+          </div>
+        </div>
+      )}
       <section className="sec-sm"><div className="wrap"><CTABox title="Explore the Modules" titleHighlight="Built for Your Business." desc="Book a personalised product walkthrough and see each module in action with real insurance scenarios." btn1="Book a Product Demo" onBtn1={() => navigate('demo')} /></div></section>
-      <MiniFooter />
     </div>
   );
 }
@@ -954,7 +1025,7 @@ function IntegrationsPage({ navigate }) {
   ];
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Integrations</>} eyebrow="Integrations" title="Connected Technology for a" titleHighlight="Connected Insurance Ecosystem." desc="AIT369 integrates with the tools, systems and services your insurance business relies on, keeping data consistent across every touchpoint." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Integrations</>} eyebrow="Integrations" title="Connected Technology for a" titleHighlight="Connected Insurance Ecosystem." desc="AIT369 integrates with the tools, systems and services your insurance business relies on, keeping data consistent across every touchpoint." />
       <section className="sec">
         <div className="wrap">
           <Animate dir="up" className="text-center"><div className="eyebrow eyebrow-blue mx-auto">Integration Categories</div><h2 className="h2 mt-2">Your Insurance Ecosystem, <span className="text-sky-500">Connected.</span></h2></Animate>
@@ -989,7 +1060,6 @@ function IntegrationsPage({ navigate }) {
         </div>
       </section>
       <section className="sec-sm"><div className="wrap"><CTABox title="Discuss an" titleHighlight="Integration Requirement." desc="Have a specific integration requirement? Our technical team is happy to discuss your connectivity needs." btn1="Discuss an Integration" onBtn1={() => navigate('contact')} /></div></section>
-      <MiniFooter />
     </div>
   );
 }
@@ -1004,7 +1074,7 @@ const ARTICLES = [
   { icon: 'cpu', cat: 'AI in Insurance', time: '6 min', date: 'Apr 22, 2025', title: 'AI and Automation in Insurance Operations: Practical Applications', excerpt: 'Real-world applications of AI in insurance operations including document processing, renewal intelligence and claims anomaly detection.' },
 ];
 
-function ResourcesPage() {
+function ResourcesPage({ navigate }) {
   const [filter, setFilter] = useState('All Topics');
   const [activeArticle, setActiveArticle] = useState(null);
   const filters = ['All Topics', 'Insurance Technology', 'Insurance Operations', 'Commission Reconciliation', 'POSP Management', 'Digital Transformation', 'AI in Insurance'];
@@ -1019,7 +1089,7 @@ function ResourcesPage() {
 
   return (
     <div>
-      <PageHero breadcrumb={null} eyebrow="Resources & Insights" title="Insights That Move Insurance" titleHighlight="Technology Forward." desc="Practical guides and operational playbooks for insurance distribution leaders, brokers, agents and technology decision-makers." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Resources &amp; Insights</>} eyebrow="Resources & Insights" title="Insights That Move Insurance" titleHighlight="Technology Forward." desc="Practical guides and operational playbooks for insurance distribution leaders, brokers, agents and technology decision-makers." />
       <section className="sec">
         <div className="wrap">
           <div className="flex gap-2 flex-wrap mb-7">
@@ -1028,7 +1098,7 @@ function ResourcesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleArticles.map((a, i) => (
               <Animate key={a.title} dir="up" delay={i * 50}>
-                <div onClick={() => setActiveArticle(a)} className="bg-white border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer h-full flex flex-col">
+                <button type="button" onClick={() => setActiveArticle(a)} className="bg-white border border-border rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer h-full w-full text-left flex flex-col">
                   <div className="h-36 bg-gradient-to-br from-slate-100 to-blue-100 flex items-center justify-center relative text-sky-600">
                     <div className="w-14 h-14 rounded-2xl bg-white/80 border border-sky-200/80 shadow-sm flex items-center justify-center">
                       <Icon name={a.icon} size={28} />
@@ -1042,7 +1112,7 @@ function ResourcesPage() {
                     <p className="text-xs text-text2 leading-relaxed mb-3 flex-1 line-clamp-2">{a.excerpt}</p>
                     <span className="text-xs font-bold text-sky-500 flex items-center gap-1">Read Article →</span>
                   </div>
-                </div>
+                </button>
               </Animate>
             ))}
           </div>
@@ -1066,7 +1136,6 @@ function ResourcesPage() {
           </div>
         </div>
       )}
-      <MiniFooter />
     </div>
   );
 }
@@ -1075,7 +1144,7 @@ function ResourcesPage() {
 function AboutPage({ navigate }) {
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>About Us</>} eyebrow="About AIT369" title="Building Better Technology for" titleHighlight="the Insurance Industry." desc="" />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>About Us</>} eyebrow="About AIT369" title="Building Better Technology for" titleHighlight="the Insurance Industry." desc="" />
       <section className="sec">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -1131,7 +1200,6 @@ function AboutPage({ navigate }) {
         </div>
       </section>
       <section className="sec-sm"><div className="wrap"><CTABox title="Let's Build the Future of Insurance" titleHighlight="Technology Together." desc="Partner with AIT369 to build the technology infrastructure your insurance business deserves." btn1="Book a Demo" btn2="Contact Us" onBtn1={() => navigate('demo')} onBtn2={() => navigate('contact')} /></div></section>
-      <MiniFooter />
     </div>
   );
 }
@@ -1141,7 +1209,7 @@ function ContactPage({ navigate }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Contact Us</>} eyebrow="Contact AIT369" title="Let's Talk About Your Insurance" titleHighlight="Technology Requirements." desc="Whether you're looking to modernise your insurance operations, streamline distribution workflows or explore a customised technology solution, our team is happy to help." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Contact Us</>} eyebrow="Contact AIT369" title="Let's Talk About Your Insurance" titleHighlight="Technology Requirements." desc="Whether you're looking to modernise your insurance operations, streamline distribution workflows or explore a customised technology solution, our team is happy to help." />
       <section className="sec">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
@@ -1183,7 +1251,7 @@ function ContactPage({ navigate }) {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                         <div><label htmlFor="contact-email" className="block text-xs font-semibold text-navy mb-1.5">Official Email <span className="text-sky-600">*</span></label><input id="contact-email" className="form-ctrl" type="email" placeholder="name@company.com" required /></div>
-                        <div><label htmlFor="contact-phone" className="block text-xs font-semibold text-navy mb-1.5">Contact Number <span className="text-sky-600">*</span></label><input id="contact-phone" className="form-ctrl" placeholder="+91 98XXX XXXXX" required /></div>
+                        <div><label htmlFor="contact-phone" className="block text-xs font-semibold text-navy mb-1.5">Contact Number <span className="text-sky-600">*</span></label><input id="contact-phone" className="form-ctrl" type="tel" inputMode="tel" minLength={10} placeholder="+91 98XXX XXXXX" required /></div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                         <div><label htmlFor="contact-desig" className="block text-xs font-semibold text-navy mb-1.5">Designation <span className="text-sky-600">*</span></label><select id="contact-desig" className="form-ctrl" required><option value="">Select</option>{['Director / MD / CEO','Operations Manager','IT Manager','Compliance Officer','Other'].map(o => <option key={o}>{o}</option>)}</select></div>
@@ -1208,7 +1276,6 @@ function ContactPage({ navigate }) {
           </div>
         </div>
       </section>
-      <MiniFooter />
     </div>
   );
 }
@@ -1218,7 +1285,7 @@ function DemoPage({ navigate }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <div>
-      <PageHero breadcrumb={<><span className="cursor-pointer hover:text-sky-500" onClick={() => navigate('home')}>Home</span><span className="text-sky-400 mx-1">/</span>Book a Demo</>} eyebrow="Book a Demo" title="See How AIT369 Can Transform Your" titleHighlight="Insurance Operations." desc="Book a personalised product demonstration and see exactly how AIT369 can support your organisation's specific operational requirements and business goals." />
+      <PageHero breadcrumb={<><button type="button" className="cursor-pointer hover:text-sky-600 transition-colors" onClick={() => navigate('home')}>Home</button><span className="text-sky-400 mx-1">/</span>Book a Demo</>} eyebrow="Book a Demo" title="See How AIT369 Can Transform Your" titleHighlight="Insurance Operations." desc="Book a personalised product demonstration and see exactly how AIT369 can support your organisation's specific operational requirements and business goals." />
       <section className="sec">
         <div className="wrap">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -1264,7 +1331,7 @@ function DemoPage({ navigate }) {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                         <div><label htmlFor="demo-email" className="block text-xs font-semibold text-navy mb-1.5">Official Email <span className="text-sky-600">*</span></label><input id="demo-email" className="form-ctrl" type="email" placeholder="name@company.com" required /></div>
-                        <div><label htmlFor="demo-phone" className="block text-xs font-semibold text-navy mb-1.5">Contact Number <span className="text-sky-600">*</span></label><input id="demo-phone" className="form-ctrl" placeholder="+91 98XXX XXXXX" required /></div>
+                        <div><label htmlFor="demo-phone" className="block text-xs font-semibold text-navy mb-1.5">Contact Number <span className="text-sky-600">*</span></label><input id="demo-phone" className="form-ctrl" type="tel" inputMode="tel" minLength={10} placeholder="+91 98XXX XXXXX" required /></div>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
                         <div><label htmlFor="demo-type" className="block text-xs font-semibold text-navy mb-1.5">Business Type <span className="text-sky-600">*</span></label><select id="demo-type" className="form-ctrl" required><option value="">Select</option>{['Insurance Broker','Corporate Agent','POSP Network','Insurance Enterprise'].map(o => <option key={o}>{o}</option>)}</select></div>
@@ -1289,7 +1356,6 @@ function DemoPage({ navigate }) {
           </div>
         </div>
       </section>
-      <MiniFooter />
     </div>
   );
 }
@@ -1367,11 +1433,12 @@ export default function App() {
         {page === 'solutions' && <SolutionsPage navigate={navigate} activeTab={solTab} setActiveTab={setSolTab} />}
         {page === 'products' && <ProductsPage navigate={navigate} />}
         {page === 'integrations' && <IntegrationsPage navigate={navigate} />}
-        {page === 'resources' && <ResourcesPage />}
+        {page === 'resources' && <ResourcesPage navigate={navigate} />}
         {page === 'about' && <AboutPage navigate={navigate} />}
         {page === 'contact' && <ContactPage navigate={navigate} />}
         {page === 'demo' && <DemoPage navigate={navigate} />}
       </main>
+      <Footer navigate={navigate} setSolTab={setSolTab} />
     </>
   );
 }

@@ -64,8 +64,8 @@
 /* ── Layout helpers ── */
 .wrap    { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: 24px; }
 .wrap-sm { max-width: 860px;  margin: 0 auto; padding-inline: 24px; }
-.sec     { padding: 96px 0; }
-.sec-sm  { padding: 64px 0; }
+.sec     { padding: 96px 0; overflow-x: clip; }
+.sec-sm  { padding: 64px 0; overflow-x: clip; }
 .top-nav { top: var(--nav-h); }
 
 /* ── Font helpers ── */
@@ -203,24 +203,33 @@
 .nav-link-active { color: var(--blue-d); background: var(--blue-l); font-weight: 600; }
 .nav-drop {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%) translateY(-6px);
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--sh3);
-  padding: 12px;
-  min-width: 260px;
+  padding: 10px;
+  min-width: 276px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .18s, transform .18s;
+  transition: opacity .18s ease, transform .18s ease;
   z-index: 100;
 }
+.nav-drop::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.nav-item.open .nav-drop,
 .nav-item:hover .nav-drop,
 .nav-item:focus-within .nav-drop {
   opacity: 1;
-  pointer-events: all;
+  pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }
 .nd-item {
