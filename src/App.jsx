@@ -285,6 +285,7 @@ function Nav({ currentPage, navigate, setSolTab }) {
   };
 
   const goto = (page, tab) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     if (tab !== undefined) setSolTab(tab);
     navigate(page);
     setMobOpen(false);
@@ -312,8 +313,9 @@ function Nav({ currentPage, navigate, setSolTab }) {
                 <div
                   key={item.label}
                   className={`nav-item ${isOpen ? 'open' : ''}`}
-                  onMouseEnter={() => item.children && handleEnter(item.label)}
+                  onMouseEnter={() => item.children ? handleEnter(item.label) : setOpenDrop(null)}
                   onMouseLeave={() => item.children && handleLeave()}
+                  onFocus={() => item.children ? handleEnter(item.label) : setOpenDrop(null)}
                 >
                   {item.children ? (
                     <>

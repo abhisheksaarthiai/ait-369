@@ -225,9 +225,7 @@
   right: 0;
   height: 14px;
 }
-.nav-item.open .nav-drop,
-.nav-item:hover .nav-drop,
-.nav-item:focus-within .nav-drop {
+.nav-item.open .nav-drop {
   opacity: 1;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
